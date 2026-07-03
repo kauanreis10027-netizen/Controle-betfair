@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Meu App</title>
+
+  <style>
+  /*     margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#0f172a;
+    color:white;
+}
+
+/* Layout */
+
+.layout{
+    display:flex;
+    min-height:100vh;
+}
+
+/* Menu */
+
+.menu{
+    width:250px;
+    background:#111827;
+    padding:25px;
+    border-right:1px solid #1f2937;
+}
+
+.menu h2{
+    color:#22c55e;
+    margin-bottom:40px;
+    text-align:center;
+}
+
+.menu ul{
+    list-style:none;
+}
+
+.menu li{
+    padding:15px;
+    margin-bottom:10px;
+    border-radius:8px;
+    cursor:pointer;
+    transition:.25s;
+    font-size:16px;
+}
+
+.menu li:hover{
+    background:#1e293b;
+}
+
+.menu .ativo{
+    background:#22c55e;
+    color:white;
+    font-weight:bold;
+}
+
+/* Conteúdo */
+
+.conteudo{
+    flex:1;
+    padding:35px;
+}
+
+header{
+    margin-bottom:30px;
+}
+
+header h1{
+    font-size:32px;
+}
+
+/* Cards */
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+    margin-bottom:30px;
+}
+
+.card{
+    background:#1e293b;
+    border-radius:12px;
+    padding:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,.25);
+}
+
+.card h3{
+    color:#94a3b8;
+    margin-bottom:15px;
+    font-size:15px;
+}
+
+.card span{
+    color:#22c55e;
+    font-size:28px;
+    font-weight:bold;
+}
+
+/* Blocos */
+
+.bloco{
+    background:#1e293b;
+    margin-bottom:25px;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 5px 15px rgba(0,0,0,.25);
+}
+
+.bloco h2{
+    margin-bottom:20px;
+}
+
+/* Formulários */
+
+input,
+select{
+    width:100%;
+    padding:13px;
+    margin-bottom:15px;
+    border:none;
+    border-radius:8px;
+    background:#334155;
+    color:white;
+    font-size:15px;
+}
+
+input::placeholder{
+    color:#cbd5e1;
+}
+
+button{
+    width:100%;
+    padding:14px;
+    background:#22c55e;
+    border:none;
+    border-radius:8px;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    transition:.25s;
+    font-weight:bold;
+}
+
+button:hover{
+    background:#16a34a;
+}
+
+/* Campo Red */
+
+#campoRed{
+    display:none;
+}
+
+/* Tabela */
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th{
+    background:#22c55e;
+    padding:14px;
+}
+
+td{
+    background:#334155;
+    padding:12px;
+    text-align:center;
+}
+
+tr:nth-child(even) td{
+    background:#3c4d66;
+}
+
+.green{
+    color:#22c55e;
+    font-weight:bold;
+}
+
+.red{
+    color:#ef4444;
+    font-weight:bold;
+}
+
+.btnExcluir{
+    background:#ef4444;
+    padding:8px 12px;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+.btnExcluir:hover{
+    background:#dc2626;
+}
+
+/* Scroll */
+
+::-webkit-scrollbar{
+    width:10px;
+}
+
+::-webkit-scrollbar-thumb{
+    background:#22c55e;
+    border-radius:10px;
+}
+
+/* Responsivo */
+
+@media(max-width:900px){
+
+.layout{
+    flex-direction:column;
+}
+
+.menu{
+    width:100%;
+}
+
+.cards{
+    grid-template-columns:1fr;
+}
+
+table{
+    display:block;
+    overflow-x:auto;
+}
+
+} */
+  </style>
+
+</head>
+<body>
+
+  <!-- <!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Betfair Control Pro</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- MENU -->
+
+    <aside class="menu">
+
+        <h2>🎯 Betfair</h2>
+
+        <ul>
+
+            <li class="ativo">📊 Dashboard</li>
+
+            <li>📝 Nova Aposta</li>
+
+            <li>📜 Histórico</li>
+
+            <li>📈 Estatísticas</li>
+
+            <li>💰 Banca</li>
+
+            <li>⚙ Configurações</li>
+
+        </ul>
+
+    </aside>
+
+    <!-- CONTEÚDO -->
+
+    <main class="conteudo">
+
+        <header>
+
+            <h1>Dashboard</h1>
+
+        </header>
+
+
+
+        <!-- CARDS -->
+
+        <section class="cards">
+
+            <div class="card">
+
+                <h3>💰 Lucro Total</h3>
+
+                <span id="lucroTotal">R$ 0,00</span>
+
+            </div>
+
+            <div class="card">
+
+                <h3>📈 ROI</h3>
+
+                <span id="roi">0%</span>
+
+            </div>
+
+            <div class="card">
+
+                <h3>🟢 Greens</h3>
+
+                <span id="greens">0</span>
+
+            </div>
+
+            <div class="card">
+
+                <h3>🔴 Reds</h3>
+
+                <span id="reds">0</span>
+
+            </div>
+
+            <div class="card">
+
+                <h3>🎯 Win Rate</h3>
+
+                <span id="winrate">0%</span>
+
+            </div>
+
+            <div class="card">
+
+                <h3>💵 Banca Atual</h3>
+
+                <span id="bancaAtual">R$ 0,00</span>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- NOVA APOSTA -->
+
+        <section class="bloco">
+
+            <h2>📝 Nova Aposta</h2>
+
+            <input type="date" id="data">
+
+            <select id="entrada">
+
+                <option>Lay 0x2</option>
+
+                <option>Lay Empate</option>
+
+                <option>Lay Casa</option>
+
+                <option>Lay Visitante</option>
+
+                <option>Over 2.5</option>
+
+                <option>Under 2.5</option>
+
+            </select>
+
+            <input
+                type="text"
+                id="mercado"
+                placeholder="Jogo / Mercado">
+
+            <input
+                type="number"
+                id="stake"
+                placeholder="Stake">
+
+            <input
+                type="number"
+                id="odd"
+                step="0.01"
+                placeholder="Odd">
+
+            <select id="resultado">
+
+                <option value="Green">🟢 Green</option>
+
+                <option value="Red">🔴 Red</option>
+
+            </select>
+
+            <div id="campoRed">
+
+                <input
+                    type="number"
+                    id="valorRed"
+                    placeholder="Valor perdido no Red"
+                    step="0.01">
+
+            </div>
+
+            <button id="salvar">
+
+                Salvar Aposta
+
+            </button>
+
+        </section>
+
+
+
+        <!-- HISTÓRICO -->
+
+        <section class="bloco">
+
+            <h2>📜 Histórico</h2>
+
+            <table id="tabela">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Data</th>
+
+                        <th>Entrada</th>
+
+                        <th>Mercado</th>
+
+                        <th>Stake</th>
+
+                        <th>Odd</th>
+
+                        <th>Resultado</th>
+
+                        <th>Lucro</th>
+
+                        <th>Ações</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+
+
+        <!-- ESTATÍSTICAS -->
+
+        <section class="bloco">
+
+            <h2>📈 Estatísticas</h2>
+
+            <p>Maior Green: <strong id="maiorGreen">R$ 0,00</strong></p>
+
+            <p>Maior Red: <strong id="maiorRed">R$ 0,00</strong></p>
+
+            <p>Maior sequência Green:
+                <strong id="seqGreen">0</strong>
+            </p>
+
+            <p>Maior sequência Red:
+                <strong id="seqRed">0</strong>
+            </p>
+
+        </section>
+
+
+
+        <!-- BANCA -->
+
+        <section class="bloco">
+
+            <h2>💰 Banca</h2>
+
+            <input
+                type="number"
+                id="bancaInicial"
+                placeholder="Banca Inicial">
+
+            <button id="salvarBanca">
+
+                Salvar Banca
+
+            </button>
+
+        </section>
+
+
+
+        <!-- CONFIGURAÇÕES -->
+
+        <section class="bloco">
+
+            <h2>⚙ Configurações</h2>
+
+            <label>
+
+                Comissão Betfair
+
+            </label>
+
+            <input
+                type="number"
+                id="comissao"
+                value="6.5"
+                step="0.1">
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+
+</html>-->
+
+  <script>
+  // // ===============================
+// BETFAIR CONTROL PRO
+// ===============================
+
+// Banco de dados local
+let apostas = JSON.parse(localStorage.getItem("apostas")) || [];
+
+// Configurações
+let bancaInicial =
+Number(localStorage.getItem("bancaInicial")) || 0;
+
+let comissao =
+Number(localStorage.getItem("comissao")) || 6.5;
+
+// -------------------------------
+// CAMPOS
+// -------------------------------
+
+const data = document.getElementById("data");
+const entrada = document.getElementById("entrada");
+const mercado = document.getElementById("mercado");
+const stake = document.getElementById("stake");
+const odd = document.getElementById("odd");
+const resultado = document.getElementById("resultado");
+const valorRed = document.getElementById("valorRed");
+const campoRed = document.getElementById("campoRed");
+
+// Dashboard
+
+const lucroTotal = document.getElementById("lucroTotal");
+const roi = document.getElementById("roi");
+const greens = document.getElementById("greens");
+const reds = document.getElementById("reds");
+const winrate = document.getElementById("winrate");
+const bancaAtual = document.getElementById("bancaAtual");
+
+// Configurações
+
+const campoBanca =
+document.getElementById("bancaInicial");
+
+const campoComissao =
+document.getElementById("comissao");
+
+// Histórico
+
+const tabela =
+document.querySelector("#tabela tbody");
+
+// -------------------------------
+// DATA DE HOJE
+// -------------------------------
+
+data.value =
+new Date().toISOString().split("T")[0];
+
+// -------------------------------
+// CARREGA CONFIGURAÇÕES
+// -------------------------------
+
+campoBanca.value = bancaInicial;
+
+campoComissao.value = comissao;
+
+// -------------------------------
+// MOSTRAR CAMPO RED
+// -------------------------------
+
+resultado.addEventListener("change", () => {
+
+    if(resultado.value==="Red"){
+
+        campoRed.style.display="block";
+
+    }else{
+
+        campoRed.style.display="none";
+
+        valorRed.value="";
+
+    }
+
+});
+
+// -------------------------------
+// BOTÕES
+// -------------------------------
+
+document
+.getElementById("salvar")
+.addEventListener("click", salvarAposta);
+
+document
+.getElementById("salvarBanca")
+.addEventListener("click", salvarConfiguracoes);
+// ===============================
+// SALVAR CONFIGURAÇÕES
+// ===============================
+
+function salvarConfiguracoes(){
+
+    bancaInicial = Number(campoBanca.value) || 0;
+
+    comissao = Number(campoComissao.value) || 6.5;
+
+    localStorage.setItem(
+        "bancaInicial",
+        bancaInicial
+    );
+
+    localStorage.setItem(
+        "comissao",
+        comissao
+    );
+
+    atualizarDashboard();
+
+    alert("Configurações salvas!");
+
+}
+
+// ===============================
+// SALVAR APOSTA
+// ===============================
+
+function salvarAposta(){
+
+    if(
+        mercado.value==="" ||
+        stake.value==="" ||
+        odd.value===""
+
+    ){
+
+        alert("Preencha todos os campos.");
+
+        return;
+
+    }
+
+    let lucro = 0;
+
+    if(resultado.value==="Green"){
+
+        // Green com comissão
+        lucro =
+        Number(stake.value) *
+        (1 - (comissao/100));
+
+    }else{
+
+        if(valorRed.value===""){
+
+            alert("Informe o valor do Red.");
+
+            return;
+
+        }
+
+        lucro =
+        -Math.abs(Number(valorRed.value));
+
+    }
+
+    const aposta={
+
+        data:data.value,
+
+        entrada:entrada.value,
+
+        mercado:mercado.value,
+
+        stake:Number(stake.value),
+
+        odd:Number(odd.value),
+
+        resultado:resultado.value,
+
+        lucro:lucro
+
+    };
+
+    apostas.push(aposta);
+
+    salvarLocalStorage();
+
+    atualizarDashboard();
+
+    atualizarTabela();
+
+    limparCampos();
+
+}
+// ===============================
+// LOCAL STORAGE
+// ===============================
+
+function salvarLocalStorage(){
+
+    localStorage.setItem(
+        "apostas",
+        JSON.stringify(apostas)
+    );
+
+}
+
+// ===============================
+// DASHBOARD
+// ===============================
+
+function atualizarDashboard(){
+
+    let totalLucro = 0;
+
+    let totalStake = 0;
+
+    let totalGreens = 0;
+
+    let totalReds = 0;
+
+    let maiorGreen = 0;
+
+    let maiorRed = 0;
+
+    apostas.forEach(aposta=>{
+
+        totalLucro += aposta.lucro;
+
+        totalStake += aposta.stake;
+
+        if(aposta.resultado==="Green"){
+
+            totalGreens++;
+
+            if(aposta.lucro>maiorGreen){
+
+                maiorGreen = aposta.lucro;
+
+            }
+
+        }else{
+
+            totalReds++;
+
+            if(Math.abs(aposta.lucro)>maiorRed){
+
+                maiorRed = Math.abs(aposta.lucro);
+
+            }
+
+        }
+
+    });
+
+    const banca = bancaInicial + totalLucro;
+
+    const roiCalculado =
+    totalStake>0
+    ? (totalLucro/totalStake)*100
+    : 0;
+
+    const winRateCalculado =
+    apostas.length>0
+    ? (totalGreens/apostas.length)*100
+    : 0;
+
+    lucroTotal.textContent =
+    "R$ " + totalLucro.toFixed(2);
+
+    roi.textContent =
+    roiCalculado.toFixed(2)+"%";
+
+    greens.textContent =
+    totalGreens;
+
+    reds.textContent =
+    totalReds;
+
+    winrate.textContent =
+    winRateCalculado.toFixed(2)+"%";
+
+    bancaAtual.textContent =
+    "R$ " + banca.toFixed(2);
+
+    // Estatísticas
+
+    document.getElementById("maiorGreen").textContent =
+    "R$ " + maiorGreen.toFixed(2);
+
+    document.getElementById("maiorRed").textContent =
+    "R$ " + maiorRed.toFixed(2);
+
+}
+// ===============================
+// TABELA
+// ===============================
+
+function atualizarTabela(){
+
+    tabela.innerHTML = "";
+
+    apostas.forEach((aposta,index)=>{
+
+        const linha = document.createElement("tr");
+
+        linha.innerHTML = `
+
+        <td>${formatarData(aposta.data)}</td>
+
+        <td>${aposta.entrada}</td>
+
+        <td>${aposta.mercado}</td>
+
+        <td>R$ ${aposta.stake.toFixed(2)}</td>
+
+        <td>${aposta.odd.toFixed(2)}</td>
+
+        <td>${aposta.resultado}</td>
+
+        <td class="${aposta.lucro>=0 ? "green" : "red"}">
+
+            R$ ${aposta.lucro.toFixed(2)}
+
+        </td>
+
+        <td>
+
+            <button
+                class="btnExcluir"
+                onclick="excluirAposta(${index})">
+
+                🗑️
+
+            </button>
+
+        </td>
+
+        `;
+
+        tabela.appendChild(linha);
+
+    });
+
+}
+
+// ===============================
+// EXCLUIR APOSTA
+// ===============================
+
+function excluirAposta(index){
+
+    const confirmar = confirm(
+        "Deseja realmente excluir esta aposta?"
+    );
+
+    if(!confirmar) return;
+
+    apostas.splice(index,1);
+
+    salvarLocalStorage();
+
+    atualizarDashboard();
+
+    atualizarTabela();
+
+}
+
+// ===============================
+// LIMPAR CAMPOS
+// ===============================
+
+function limparCampos(){
+
+    data.value =
+    new Date().toISOString().split("T")[0];
+
+    mercado.value = "";
+
+    stake.value = "";
+
+    odd.value = "";
+
+    resultado.value = "Green";
+
+    valorRed.value = "";
+
+    campoRed.style.display = "none";
+
+}
+
+// ===============================
+// FORMATAR DATA
+// ===============================
+
+function formatarData(data){
+
+    const partes = data.split("-");
+
+    return `${partes[2]}/${partes[1]}/${partes[0]}`;
+
+}
+
+// ===============================
+// INICIAR SISTEMA
+// ===============================
+
+atualizarDashboard();
+
+atualizarTabela();
+// ===============================
+// MENU LATERAL
+// ===============================
+
+const menuItens = document.querySelectorAll(".menu li");
+const secoes = document.querySelectorAll(".bloco");
+
+menuItens.forEach((item, indice) => {
+
+    item.addEventListener("click", () => {
+
+        menuItens.forEach(i => i.classList.remove("ativo"));
+
+        item.classList.add("ativo");
+
+        // Dashboard
+        if(indice === 0){
+
+            document.querySelector(".cards").style.display = "grid";
+
+            secoes.forEach(secao => secao.style.display = "none");
+
+        }
+
+        // Nova aposta
+        if(indice === 1){
+
+            document.querySelector(".cards").style.display = "none";
+
+            secoes.forEach(secao => secao.style.display = "none");
+
+            secoes[0].style.display = "block";
+
+        }
+
+        // Histórico
+        if(indice === 2){
+
+            document.querySelector(".cards").style.display = "none";
+
+            secoes.forEach(secao => secao.style.display = "none");
+
+            secoes[1].style.display = "block";
+
+        }
+
+        // Estatísticas
+        if(indice === 3){
+
+            document.querySelector(".cards").style.display = "none";
+
+            secoes.forEach(secao => secao.style.display = "none");
+
+            secoes[2].style.display = "block";
+
+        }
+
+        // Banca
+        if(indice === 4){
+
+            document.querySelector(".cards").style.display = "none";
+
+            secoes.forEach(secao => secao.style.display = "none");
+
+            secoes[3].style.display = "block";
+
+        }
+
+        // Configurações
+        if(indice === 5){
+
+            document.querySelector(".cards").style.display = "none";
+
+            secoes.forEach(secao => secao.style.display = "none");
+
+            secoes[4].style.display = "block";
+
+        }
+
+    });
+
+});
+
+// Ao abrir o sistema
+secoes.forEach(secao => secao.style.display = "none");
+  </script>
+
+</body>
+</html>
